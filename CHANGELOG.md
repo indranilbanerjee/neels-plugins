@@ -5,6 +5,22 @@ All notable changes to the neels-plugins marketplace will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.61.0] - 2026-12-01
+
+Every dated fact re-read at its source, and a new opt-in connector in Digital Marketing Pro.
+
+- Digital Marketing Pro 3.43.0:
+  - The model registry, re-read at Anthropic's, OpenAI's and Google's pages on 2026-12-01: Claude Sonnet 4.5 retired (2026-11-30); Opus 4.5 deprecated, retiring 2027-01-22; `gpt-image-1.5` and `gpt-image-1-mini` retired (2026-12-01) with the new GPT Image 2.6 pair as their replacement; `gpt-image-2` deprecated (shutdown 2027-02-10); Veo 3.1's retirement moved to "May 4, 2027 or later". Synced to ContentForge, SocialForge and CutForge.
+  - Compliance: India's DPDP Rule 4 (Consent Manager registration, 13 Nov 2026) and the FCC's TCPA revocation rule (25 Nov 2026) are in force; the EU AI Act's Digital Omnibus is named by its regulation number.
+  - Instagram's and Facebook's limits re-checked (unchanged, still reported); review dates move to 2027-03-31.
+  - cloro, an opt-in hosted MCP connector contributed by its makers (pull request #19): the answers ChatGPT, Google AI Mode, Bing AI Mode, Gemini and Meta AI give to a prompt, with their cited sources. Nothing connects unless you add it.
+  - Fixes: two router tests and the registry sync script no longer break on a passed date or on Windows' `python3` stub; docs name the live-write gate hook that 3.42.0 added.
+- ContentForge 4.7.1: registry synced; Facebook and Instagram re-checked; the weekly dated check also runs the registry's date test.
+- SocialForge 1.31.1: registry synced; the Veo 3.1 reference gives the new retirement date; a new weekly dated check opens an issue when a model's date passes.
+- CutForge 1.1.3: registry synced.
+- Hermes bundle rebuilt from the pinned commits.
+- Suite total 3,250 (DMP 1099 + CF 1060 + SF 838 + CutForge 187 + marketplace 66).
+
 ## [3.60.0] - 2026-11-07
 
 Security fixes from the 2026-11-05 review of the three main plugins and this marketplace.
