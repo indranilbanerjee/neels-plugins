@@ -65,7 +65,12 @@ class TestHermesAdmission(unittest.TestCase):
                 archive = Path(tmp) / f"{name}.tar"
                 subprocess.run(["git", "archive", "-o", str(archive), "HEAD"], cwd=repo, check=True)
                 with tarfile.open(archive) as tf:
-                    tf.extractall(Path(tmp) / name)
+                    # the "data" filter refuses links and paths outside the folder; Python 3.14
+                    # makes it the default, and older Pythons without it warn or lack the argument
+                    if hasattr(tarfile, "data_filter"):
+                        tf.extractall(Path(tmp) / name, filter="data")
+                    else:
+                        tf.extractall(Path(tmp) / name)
                 present.append(name)
             if not present:
                 self.skipTest("no plugin repo is checked out beside the marketplace")

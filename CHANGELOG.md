@@ -5,6 +5,23 @@ All notable changes to the neels-plugins marketplace will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.63.0] - 2026-12-02
+
+The open items from the capability review, finished.
+
+- Digital Marketing Pro 3.45.0:
+  - The EU Code of Practice guide says what Claude already marks: an invisible text watermark on the API, the apps, Claude Code, Cowork and the major clouds, which is not a C2PA manifest, which no public tool can check, and which does not replace the brand's own disclosure.
+  - Six skills keep `engagement-part` and `view-preference` under `metadata`, since claude.ai's skill upload and the Skills API refuse unknown top-level keys.
+  - Agents set no thinking effort of their own, so they run at the level of the skill that called them; `memory-manager` is fixed at low.
+  - Six skill descriptions reworded after a routing run found Claude answering those requests in chat (translation 0/5 to 4/5 passing runs); one eval case that named HTML it did not carry now carries it.
+  - The Managed Agents roadmap describes Anthropic's hosted agents as they are now.
+- ContentForge 4.7.3: `contentforge` and `cf-publish` were over the 500-line skill body; their load-when-needed parts moved word for word into each skill's `references/` folder.
+- SocialForge 1.31.3: background removal without rembg no longer uses Pillow's `getdata()`, which Pillow 14 removes.
+- CutForge 1.1.4 unchanged.
+- `tests/test_hermes_admission.py` extracts the plugin archives with Python's `data` filter where Python has it (Python 3.14 makes it the default and refuses links and paths outside the folder).
+- Hermes bundle rebuilt from the pinned commits.
+- Suite total 3,278 (DMP 1120 + CF 1066 + SF 839 + CutForge 187 + marketplace 66).
+
 ## [3.62.0] - 2026-12-01
 
 Today's models and hosts, checked against each plugin: a capability review's seven fixes.

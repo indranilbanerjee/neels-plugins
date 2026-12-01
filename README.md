@@ -4,16 +4,16 @@
 
 Install four open-source plugins from one marketplace: strategy, long-form content, social and video. The same skills install natively on **Claude Code**, **Anthropic Cowork**, **OpenAI Codex**, **Cursor 2.5+**, **GitHub Copilot CLI**, **Google Antigravity 2.0**, **Hermes Agent**, **OpenClaw**, and **Grok** (xAI Build CLI) + 35+ additional Agent Skills platforms — via the Agent Skills open standard. Zero global hooks, zero auto-connecting MCP servers, MIT-licensed, no telemetry, no seats.
 
-[![Version](https://img.shields.io/badge/version-3.62.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.63.0-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Plugins](https://img.shields.io/badge/plugins-4-orange.svg)](#available-plugins)
 [![Total skills](https://img.shields.io/badge/skills-220%20across%20suite-blueviolet.svg)](#which-plugin-do-i-need)
-[![Total tests](https://img.shields.io/badge/tests-3276%20across%20suite-brightgreen.svg)](#whats-new)
+[![Total tests](https://img.shields.io/badge/tests-3278%20across%20suite-brightgreen.svg)](#whats-new)
 [![Surfaces](https://img.shields.io/badge/all%204%20plugins-9%20native%20%2B%2035%20Agent%20Skills-success.svg)](#platform-compatibility)
 
 [![Built by Indranil "Neel" Banerjee — Neelverse Marketing Suite — Sponsor this project](docs/assets/author-banner.svg)](https://github.com/sponsors/indranilbanerjee)
 
-> 🆕 **December 1, 2026: marketplace v3.62.0.** The plugins checked against today's models and hosts: Digital Marketing Pro's AI-visibility check reads Claude 5 answers and can search the web, its live-write gate blocks a step when it cannot run, and every skill sets its effort level; ContentForge's claude.ai uploads keep only the keys claude.ai accepts; the SEO audits name Google's November and December core updates; and the model registry adds Claude Fable 5.2. [What's new](#whats-new) · [Changelog](CHANGELOG.md)
+> 🆕 **December 2, 2026: marketplace v3.63.0.** The capability review's open items, finished: Digital Marketing Pro's EU guide says what Claude already marks and what it does not, its agents think as deep as the skill that calls them, and six of its skills are reworded so plain requests reach them; ContentForge's two longest skills keep their reference material in reference files; SocialForge is ready for Pillow 14. [What's new](#whats-new) · [Changelog](CHANGELOG.md)
 
 A custom plugin marketplace by [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow). Agent Skills was donated to the Agentic AI Foundation December 2025; adopted by **41+ agent products** by June 2026.
 
@@ -103,6 +103,10 @@ To update manually instead, see the [Updating](#updating) section below.
 
 ## What's new
 
+### v3.63.0 (December 2, 2026): the capability review's open items, finished
+
+DMP **3.45.0** · CF **4.7.3** · SF **1.31.3** · CutForge **1.1.4** · suite **3,278 tests**. Digital Marketing Pro's EU Code of Practice guide answers a question clients ask: Claude's text carries an invisible watermark from Anthropic, but it is not a C2PA manifest, no public tool can check it, and it does not replace the brand's own disclosure. Its custom skill keys moved under `metadata`, where claude.ai's skill upload accepts them, and its agents set no thinking effort of their own, so they run at the level of the skill that called them. Six skills were reworded after a routing run found Claude answering those requests in chat; translation went from 0 of 5 runs reaching its skill to 4 of 5. ContentForge's `contentforge` and `cf-publish` skills moved their load-when-needed parts into reference files to fit the 500-line skill body, and SocialForge's background removal no longer uses a Pillow call that Pillow 14 removes.
+
 ### v3.62.0 (December 1, 2026): checked against today's models and hosts
 
 DMP **3.44.0** · CF **4.7.2** · SF **1.31.2** · CutForge **1.1.4** · suite **3,276 tests**. A review of whether the plugins use the newest models, hosts and methods found seven things to fix now. Digital Marketing Pro's AI-visibility check read only the first block of a reply, which on the Claude 5 models can be a thinking block; it now reads the whole answer, and a new opt-in `--web-search` asks Claude with its web search on. Its live-write gate now blocks a step when the gate itself cannot run, Codex loads no DMP hook (Codex does not support the gate's "ask" answer yet), and every skill sets its effort level. The SEO audits name Google's September spam update and the November and December 2026 core updates, with a review-by date a test enforces. ContentForge's five claude.ai uploads keep only the six frontmatter keys claude.ai accepts, and ContentForge and SocialForge no longer ship an empty hook file. The shared model registry adds Claude Fable 5.2 and Mythos 5.2.
@@ -115,10 +119,6 @@ DMP **3.43.0** · CF **4.7.1** · SF **1.31.1** · CutForge **1.1.3** · suite *
 
 DMP **3.42.0** · CF **4.7.0** · SF **1.31.0** · CutForge **1.1.2** · suite **3,250 tests**. A security review of the three main plugins and this marketplace found ways a web page or client file could steer an assistant into a live write. Now every marketplace entry is pinned to a release tag and commit, so an install never follows a branch. In Digital Marketing Pro no skill pre-approves the shell beyond named local scripts and Claude Code asks before each prepare, approve and fire step; the send, publish and launch skills of all three plugins start only when you run them; every agent and skill treats fetched or client text as data; and JSON that may carry outside text goes through a file, not a shell argument. SocialForge keeps keys from the environment out of its files and puts typed keys in the OS keychain. SECURITY.md now describes what this repository ships, the Hermes bundle included.
 
-### v3.59.0 (October 29, 2026): the deferred work, finished
-
-DMP **3.41.0** · CF **4.6.1** · SF **1.30.3** · CutForge **1.1.2** · suite **3,158 tests**. Digital Marketing Pro can now give a client deliverable a zero-context review: one file holds only the deliverable, its brief and the brand profile, a check flags unstated budgets and uncited benchmarks, and the reviewer sees nothing else. Its agent-readiness audit reads the site's own access logs and checks each AI crawler request against the addresses the vendor publishes, so a fake GPTBot shows as spoofed; the logs never leave your machine. New ad products sit on a dated watch list until their page is read, and TikTok's posting reference settles its caption limit across all three plugins.
-
 Older releases are in [CHANGELOG.md](CHANGELOG.md).
 
 ---
@@ -127,9 +127,9 @@ Older releases are in [CHANGELOG.md](CHANGELOG.md).
 
 | Plugin | Version | What it does |
 |--------|---------|--------------|
-| **[digital-marketing-pro](https://github.com/indranilbanerjee/digital-marketing-pro)** | 3.44.0 | End-to-end engagement methodology for agencies and in-house teams — 164 skills, 24 specialist agents, the 12-Part Strategy Flow producing the Four Core Documents, a content-engine run auditor that re-derives every "ready" claim, provenance-stamped benchmarks, 6-platform AEO/GEO audit, 16 privacy-law jurisdictions, EU AI Act Article 50 disclosure + C2PA signing, an agent-readiness audit for AI crawlers and agentic commerce. 98 stdlib Python scripts; connectors opt-in. |
-| **[contentforge](https://github.com/indranilbanerjee/contentforge)** | 4.7.2 | Content lifecycle system — 22 skills, 13 specialist agents, a 10-phase pipeline with 10 quality gates, 43-pattern AI-detection humanizer, fact-checker subagent, run auditor, three-category internal linking, real `.docx` output with C2PA signing, and a measure-audit-plan loop that compounds per brand, under a published Quality Contract. README in 12 languages; five hero skills as claude.ai `.skill` uploads. |
-| **[socialforge](https://github.com/indranilbanerjee/socialforge)** | 1.31.2 | Social creative engine — 21 skills, 18 commands, 5 agents: research and calendar in, on-brand creative out. Asset-first compositing (brand photos stay pixel-faithful), AI image + video through provider chains where nothing fails silently, 9-platform copy adaptation, human approval gates, delivery audit, C2PA signing. Prices and models looked up live, never stored. |
+| **[digital-marketing-pro](https://github.com/indranilbanerjee/digital-marketing-pro)** | 3.45.0 | End-to-end engagement methodology for agencies and in-house teams — 164 skills, 24 specialist agents, the 12-Part Strategy Flow producing the Four Core Documents, a content-engine run auditor that re-derives every "ready" claim, provenance-stamped benchmarks, 6-platform AEO/GEO audit, 16 privacy-law jurisdictions, EU AI Act Article 50 disclosure + C2PA signing, an agent-readiness audit for AI crawlers and agentic commerce. 98 stdlib Python scripts; connectors opt-in. |
+| **[contentforge](https://github.com/indranilbanerjee/contentforge)** | 4.7.3 | Content lifecycle system — 22 skills, 13 specialist agents, a 10-phase pipeline with 10 quality gates, 43-pattern AI-detection humanizer, fact-checker subagent, run auditor, three-category internal linking, real `.docx` output with C2PA signing, and a measure-audit-plan loop that compounds per brand, under a published Quality Contract. README in 12 languages; five hero skills as claude.ai `.skill` uploads. |
+| **[socialforge](https://github.com/indranilbanerjee/socialforge)** | 1.31.3 | Social creative engine — 21 skills, 18 commands, 5 agents: research and calendar in, on-brand creative out. Asset-first compositing (brand photos stay pixel-faithful), AI image + video through provider chains where nothing fails silently, 9-platform copy adaptation, human approval gates, delivery audit, C2PA signing. Prices and models looked up live, never stored. |
 | **[cutforge](https://github.com/indranilbanerjee/cutforge)** | 1.1.4 | Video creation and editing, from raw footage to final cut: 13 skills, 4 reviewer agents and a tested engine of 53 tools (Remotion, ffmpeg, Python). A one-screen brief, archive research with face groups and real-sound discovery, story design, a look test, a storyboard the client ticks once, narration verified by speech-to-text, designed sound, chunked resumable renders, nine QC layers, verified delivery and revision rounds. Family and milestone films, tributes, brand films, explainers, ads, and pharma or BFSI videos with India-first compliance. |
 
 All four install natively on **9 platforms** — Claude Code, Cowork, Codex, Cursor, Copilot CLI, Antigravity, Hermes Agent, OpenClaw, Grok — plus 35+ Agent Skills clients. Live counts and test totals: see each repo's README.

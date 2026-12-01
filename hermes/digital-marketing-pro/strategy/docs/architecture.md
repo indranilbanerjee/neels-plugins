@@ -966,6 +966,8 @@ effort: max      # 3 of the 164: engagement-workflow, four-core-documents, growt
 
 It names the job's depth, not a model, so the rule against hardcoding model ids still holds.
 
+Agents set no `effort` on purpose (3.45.0), with one exception. Claude Code runs an agent that has no `effort` of its own at the level the calling skill set for that turn, while an agent's own `effort` would override it (Claude Code docs, sub-agents page, read 2026-12-02). So an analyst dispatched by the 12-Part engagement thinks at `max`, and the same analyst dispatched by a quick check stays light. The exception is `memory-manager` at `low`: it stores, indexes and looks up, whoever calls it. `tests/test_skill_effort.py` checks both.
+
 ### disable-model-invocation + Execution gates
 
 All 18 execution skills that write to external platforms ship `disable-model-invocation: false` (so Claude can route to them in conversation) paired with a mandatory typed-yes **"## Execution gate"** block: the skill must present a full Execution Summary (recipients / spend / changes / compliance), the user must explicitly type `yes` (any other input cancels), failed executions are never auto-retried, and the approval is recorded via `approval-manager.py` before anything touches a live system.
@@ -1157,12 +1159,15 @@ The triggered re-run set is the union of all matched triggers' re-run lists.
 
 ### 18.7 Skill Frontmatter Conventions for v3.0
 
-The 6 new methodology skills declare two new frontmatter fields:
+The 6 new methodology skills declare two frontmatter fields, under `metadata`:
 
 ```yaml
-engagement-part: "3"          # Which part this skill produces (1-12, or "orchestrator")
-view-preference: v2-primary   # v1-only / v1-primary / v2-only / v2-primary / both
+metadata:
+  engagement-part: "3"          # Which part this skill produces (1-12, or "orchestrator")
+  view-preference: v2-primary   # v1-only / v1-primary / v2-only / v2-primary / both
 ```
+
+Both sit under `metadata` (since 3.45.0): Claude Code ignores unknown top-level keys, but claude.ai's skill upload and the Skills API refuse them.
 
 `view-preference` controls which version of source documents the skill loads:
 
