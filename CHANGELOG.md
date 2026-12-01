@@ -5,6 +5,22 @@ All notable changes to the neels-plugins marketplace will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.62.0] - 2026-12-01
+
+Today's models and hosts, checked against each plugin: a capability review's seven fixes.
+
+- Digital Marketing Pro 3.44.0:
+  - The AI-visibility check reads today's Claude models: on Claude 5 a reply can open with a thinking block, so it logged error rows or cut-off answers; it now reads every text block, and the ChatGPT leg sends `max_completion_tokens`. New, opt-in: `--web-search` asks Claude with its web search on.
+  - The live-write gate blocks the step when it cannot run (Claude Code 2.1.295+, `onFailure: "block"`). Codex loads no DMP hook, since it does not support the gate's "ask" answer yet, and `SECURITY.md` has a table of the hosts that run the gate.
+  - Every skill sets `effort`: low for lookups, high for audits, max for three.
+  - The SEO audits name Google's September 2026 spam update and the November and December 2026 core updates, with a review-by date a test enforces.
+- ContentForge 4.7.2: the five claude.ai `.skill` uploads keep only the six frontmatter keys claude.ai accepts (they carried Claude Code's `effort` and `argument-hint`); the empty `hooks/hooks.json` is gone.
+- SocialForge 1.31.2: the empty `hooks/hooks.json` is gone; `docs/MODEL-CURATOR.md` shows the resolver's answers for a retired and a deprecated model.
+- CutForge 1.1.4: registry synced.
+- All four: the model registry adds Claude Fable 5.2 and Mythos 5.2 (Active since 2026-11-09); the Hermes manifests say they were written for Hermes v0.15.2, not tested on later releases; the three plugins with a Claude Code workflow say it needs the Dynamic workflows row in `/config` on the Pro plan.
+- Hermes bundle rebuilt from the pinned commits.
+- Suite total 3,276 (DMP 1119 + CF 1066 + SF 838 + CutForge 187 + marketplace 66).
+
 ## [3.61.0] - 2026-12-01
 
 Every dated fact re-read at its source, and a new opt-in connector in Digital Marketing Pro.

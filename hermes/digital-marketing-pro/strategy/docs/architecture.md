@@ -18,6 +18,7 @@ digital-marketing-pro/
 ├── .mcp.json.example                  # opt-in entries for vendor-published npm packages only, pinned
 ├── hooks/
 │   ├── hooks.json                     # one PreToolUse gate (live-write steps only), nothing else
+│   ├── codex-hooks.json               # empty: Codex loads this instead (it cannot answer "ask" yet)
 │   └── gate_live_writes.py            # the gate: host asks before prepare / approve / fire
 ├── commands/                          # 5 top-level commands
 ├── agents/                            # 24 specialist agents
@@ -213,6 +214,7 @@ Every module SKILL.md follows this structure:
 name: module-name
 description: "One sentence describing when to invoke this module."
 argument-hint: "[primary-input --option1 --option2]"
+effort: medium
 ---
 
 # Module Name
@@ -391,7 +393,7 @@ The shared intelligence layer lives at `skills/context-engine/` and provides ref
 
 ## 7. Hook System
 
-> **Shipped state (v3.42.0+):** `hooks/hooks.json` registers **one** hook, a PreToolUse gate whose `if` filters run it only for shell commands that name `approval-manager.py` or `connector_executor.py`; it answers "ask" for the prepare, approve, create-standing and fire steps so the host prompts even when an allow rule matches. No lifecycle hook (v3.1.0+ removed them all). Claude Code plugin hooks have no per-directory or per-project scoping, so an always-on hook would fire on *every* operation in *every* project, not just DMP work. The three lifecycle hooks below document the **reference** behavior preserved in `hooks/hooks-reference.example.json`; those responsibilities now live at other layers (per-agent brand-compliance instructions, manual `python "${CLAUDE_PLUGIN_ROOT}/scripts/setup.py"` invocation, and per-agent MCP-write approval flows). Copy an entry from the reference file into the `hooks` object to opt back in.
+> **Shipped state (v3.42.0+):** `hooks/hooks.json` registers **one** hook, a PreToolUse gate whose `if` filters run it only for shell commands that name `approval-manager.py` or `connector_executor.py`; it answers "ask" for the prepare, approve, create-standing and fire steps so the host prompts even when an allow rule matches. Each entry sets `"onFailure": "block"`, so on Claude Code 2.1.295+ a gate that cannot run stops the step. Codex is pointed at the empty `hooks/codex-hooks.json` instead (it cannot answer "ask" yet; see SECURITY.md for every host). No lifecycle hook (v3.1.0+ removed them all). Claude Code plugin hooks have no per-directory or per-project scoping, so an always-on hook would fire on *every* operation in *every* project, not just DMP work. The three lifecycle hooks below document the **reference** behavior preserved in `hooks/hooks-reference.example.json`; those responsibilities now live at other layers (per-agent brand-compliance instructions, manual `python "${CLAUDE_PLUGIN_ROOT}/scripts/setup.py"` invocation, and per-agent MCP-write approval flows). Copy an entry from the reference file into the `hooks` object to opt back in.
 
 When enabled, these three reference lifecycle hooks wrap a Claude Code session with brand context injection, compliance checking, and insight persistence.
 
@@ -950,6 +952,19 @@ Guidelines for new skills:
 - Use `[brackets]` for required inputs, `--flag` for options
 - Keep under 60 characters
 - Show the most common usage pattern
+
+### effort
+
+How hard Claude thinks while the skill runs (3.44.0; every skill sets it, `tests/test_skill_effort.py` checks). On the Claude 5 models the default differs by model, so each skill names its own depth instead of taking the session's:
+
+```yaml
+effort: low      # 24 of the 164: lookups, status, settings, saving and recalling (status, help, switch-brand)
+effort: medium   # 91 of the 164: drafting, planning and the approval-gated live writes
+effort: high     # 46 of the 164: audits, analyses and strategy plans (seo-audit, attribution-report, media-plan)
+effort: max      # 3 of the 164: engagement-workflow, four-core-documents, growth-plan
+```
+
+It names the job's depth, not a model, so the rule against hardcoding model ids still holds.
 
 ### disable-model-invocation + Execution gates
 
