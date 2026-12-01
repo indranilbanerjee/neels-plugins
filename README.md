@@ -178,7 +178,10 @@ agy plugin install https://github.com/indranilbanerjee/contentforge
 agy plugin install https://github.com/indranilbanerjee/socialforge
 agy plugin install https://github.com/indranilbanerjee/cutforge
 
-# Hermes Agent (from each repo; the one combined catalog entry is awaiting review)
+# Hermes Agent: the reviewed catalog entry, one listing with Digital Marketing Pro, ContentForge and
+# SocialForge, pinned to the commit Hermes reviewed (it can trail the newest release until a re-pin merges)
+hermes plugins install digital-marketing-pro
+# or straight from each repo
 hermes plugins install indranilbanerjee/digital-marketing-pro
 hermes plugins install indranilbanerjee/contentforge
 hermes plugins install indranilbanerjee/socialforge
