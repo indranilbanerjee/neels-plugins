@@ -18,14 +18,25 @@ Hardcoding model strings like `claude-sonnet-4-5-20250929`, `gemini-2.0-flash`, 
 
 ## How the plugin picks a model
 
-The only DMP script that calls a model provider itself is `scripts/ai-visibility-checker.py` (API mode). Both of its legs now take their model from the router below; the registry is their offline fallback. The resolver (`resolve_model.py`) remains the registry's API: `resolve`, `check` and `list_models`, used offline and by the sibling plugins.
+The only DMP script that calls a model provider itself is `scripts/ai-visibility-checker.py` (API mode). It needs no Anthropic or OpenAI key: it asks the engines through whichever route has keys set, in this order: DataForSEO, SearchApi, OpenRouter, Perplexity, then the vendor route (OpenAI for ChatGPT, Anthropic for Claude). Models are picked like this:
+
+- **Vendor route**: both legs take their model from the router below; the registry is their offline fallback.
+- **OpenRouter**: the router's `openrouter` adapter, one job per engine (`ai-visibility.probe.openrouter.<engine>`). These jobs have no registry fallback, so offline the engine is skipped and the output says why.
+- **DataForSEO and Perplexity**: their model lists carry no dates, so the checker picks the highest version in the family named under `route_models` in `scripts/model_hints.json` (previews, dated snapshots, moving aliases and variants left out; for DataForSEO, models with web search first). Each family carries its source page and the date it was read.
+- **SearchApi**: no model choice; each engine is a search API, and the row records the model SearchApi reports when it reports one.
+
+Every row says which route and model answered, and whether the answer came from a live web search or from model memory. The resolver (`resolve_model.py`) remains the registry's API: `resolve`, `check` and `list_models`, used offline and by the sibling plugins.
 
 ```bash
-# Default: each leg's model is chosen from the provider's live list
-python scripts/ai-visibility-checker.py --brand acme --mode api
+# Default: each engine goes to the first route with keys set; models come from that route's live list.
+# api mode needs real questions: the built-in template's "[your industry]" placeholders are refused (exit 2).
+python scripts/ai-visibility-checker.py --brand acme --mode api --queries "best crm for agencies,acme vs globex"
 
-# Claude with its web search on (Claude leg only; up to 3 billed searches per question)
-python scripts/ai-visibility-checker.py --brand acme --mode api --web-search
+# One route only, for some engines
+python scripts/ai-visibility-checker.py --brand acme --mode api --queries "best crm for agencies" --route openrouter --engines chatgpt,claude,grok
+
+# Vendor route: Claude with its web search on (Claude leg only; up to 3 billed searches per request, up to 5 requests per question)
+python scripts/ai-visibility-checker.py --brand acme --mode api --queries "best crm for agencies" --route vendor --web-search
 
 # The registry: what's curated, and what an alias or a deprecated id resolves to offline
 python scripts/ai-visibility-checker.py --list-models
@@ -34,12 +45,13 @@ python scripts/resolve_model.py --list --vendor anthropic --status current
 
 ---
 
-## The model router (both legs of the AI-visibility checker, plus a Google adapter)
+## The model router (the AI-visibility checker's vendor and OpenRouter routes, plus a Google adapter)
 
 `scripts/model_router.py` stops depending on model names for the decision. A job in `scripts/model_hints.json` names a provider and a model **line** or **family**, plus the capabilities it needs, never an id; every rule carries the page it was read from and the date. At run time the router lists the models the key can use (GET `/v1/models` at Anthropic and OpenAI, GET `/v1beta/models` at Google) and picks the newest model in the line or family that is current, generally available (no preview, exp, beta, alpha or rc id, no moving `latest` alias, no dated snapshot, no fine-tune) and at least 14 days old. The registry alias (`default_alias`) is the fallback, used only offline.
 
 - **Anthropic** (`ai-visibility.probe.anthropic`, line `sonnet`): the list reports each model's `lifecycle`, `line`, `created_at`, `retires_at` and capabilities, so lifecycle is fully automatic.
 - **OpenAI** (`ai-visibility.probe.openai`, family `gpt-<version>-sol`): the list gives only `id`, `created`, `owned_by` and, when announced, `shutdown_date`. Selection is by family pattern over ids, highest version first. Lifecycle comes from that `shutdown_date` plus the `deprecations.openai` record an agent read from OpenAI's deprecations page into the hint book, with its source and date. The router names the record in its warnings once it is more than 30 days old. Fine-tuned models (`ft:BASE:org::id`) follow their base model's schedule, as OpenAI states, and are never picked or cached.
+- **OpenRouter** (`ai-visibility.probe.openrouter.<engine>` for chatgpt, claude, gemini, perplexity and grok): GET `https://openrouter.ai/api/v1/models` gives each model's `id` (`vendor/model`), `created`, `supported_parameters` and, when set, `expiration_date`. Selection is by family pattern over ids, highest version first. A future `expiration_date` makes a model deprecated, a past one retired. Variants such as `:free` and `:online` are never picked. The key goes only in the Authorization header. A hint book with no OpenRouter jobs still validates and routes as before, so the sibling plugins' copies of this file keep working.
 - **Google** (no DMP job; this file is the canonical copy that [SocialForge](https://github.com/indranilbanerjee/socialforge) copies byte for byte for `index-assets`): `models.list` gives each model's `name` (`models/<id>`), `version`, token limits and `supportedGenerationMethods`, with no lifecycle and no release date. Previews, experimental ids and moving `latest` aliases are mixed in. A Google job names a family pattern and must list the generation methods it calls as its `capabilities` (for example `generateContent`), which the list must report for the model. The key goes only in the `x-goog-api-key` header. Google's own curl examples put it in the URL as `?key=`, where proxies and server logs keep it.
   - Lifecycle **and** release dates come from the `deprecations.google` record, read from [Google's deprecations page](https://ai.google.dev/gemini-api/docs/deprecations), with its source and date. One entry per model row, every field optional:
 
@@ -59,7 +71,7 @@ python scripts/resolve_model.py --list --vendor anthropic --status current
     - A listed model missing from the record has no known release date, so the 14-day rule can't clear it. A newer one held back this way is named in a warning until the record is re-read.
 - One list call per provider per 7 days per key name serves every job; the cache (`model-router-cache.json`) is keyed by the environment variable's name and holds chosen ids, lifecycle dates and counts, never the key, the list or a fine-tune's name. `MODEL_ROUTER_OFFLINE=1` makes no call.
 - A model asked for by name (`--anthropic-model`, `--openai-model`) is kept if current, kept with a warning if deprecated, and refused with exit 2 if retired, naming the replacement. Nothing is swapped silently.
-- A rejected key or an empty list stops the run before any probe is sent (exit 2). A timeout, provider trouble, an Anthropic list without lifecycle fields, or a list still going after 20 pages falls back to the registry alias and tags the output `offline`. A partial list is never used: it would make a listed model look unlisted.
+- A rejected key or an empty list means no probe is sent with that key. In the AI-visibility checker, that engine's queries become error rows naming the reason, the other engines still run, and the run exits 1. A timeout, provider trouble, an Anthropic list without lifecycle fields, or a list still going after 20 pages falls back to the registry alias and tags the output `offline`. A partial list is never used: it would make a listed model look unlisted.
 - Offline, a model asked for by name is checked against two local sources instead of the live list: the shipped registry and the hint book's deprecations record for that provider.
   - Each is read as the live path reads it. Deprecated warns with its retirement date and replacement. Past its shutdown (OpenAI), or `shut_down` on Google's page, it is refused (exit 2). A Google `redirects_to` warns that the answer comes from the other model.
   - Where the two disagree, the stricter one wins, and the message names its source: "according to the shipped registry", or "according to the hint book's google deprecations record (read 2026-10-27)".
@@ -68,13 +80,13 @@ python scripts/resolve_model.py --list --vendor anthropic --status current
   - An undated id such as `claude-sonnet-4-5` matches its one dated snapshot in the registry.
   - The router's CLI resolves the job's `default_alias` in the registry when `--default-model` is omitted.
 - When the record describes a different service than the call goes to, the caller passes `record_applies=False` (CLI: `--ignore-deprecations-record`). [SocialForge](https://github.com/indranilbanerjee/socialforge)'s Vertex AI runs do this, because Vertex retires Gemini models on its own schedule. The record is then ignored for that call, live and offline, and no cache is read or written. Such a caller also passes `backend="vertex"` (CLI: `--backend vertex`), so a registry entry's replacement is the one for Vertex. Without it, the google adapter names the Gemini API's, since that is where its list call goes.
-- The run's output carries `model_routing.anthropic` and `model_routing.openai`: the model asked for, the model sent, where the answer came from (`live`, `cache`, `requested` or `offline`) and when.
+- The run's output carries `model_routing.anthropic` and `model_routing.openai` for the vendor route, and `model_routing["openrouter:<engine>"]`, `["dataforseo:<engine>"]` and `["perplexity:<engine>"]` for the others: the model asked for (`model_requested`), the model sent (`model`), where the answer came from (`basis`: `live`, `cache`, `requested` or `offline`) and when (`discovered_at`). DataForSEO's and Perplexity's lists are read on every run and never cached, so their entries are always `live`, with the family counts and the page the family rule was read from.
 
 ```bash
 # Ask for deprecated models by name: kept, with a warning naming the replacement
-python scripts/ai-visibility-checker.py --brand acme --mode api --anthropic-model claude-opus-4-5-20251101
+python scripts/ai-visibility-checker.py --brand acme --mode api --queries "best crm for agencies" --anthropic-model claude-opus-4-5-20251101
 # WARNING (anthropic): claude-opus-4-5-20251101 is deprecated and retires 2027-01-22; the router would choose claude-opus-5-5. Keeping claude-opus-4-5-20251101 because it was asked for by name.
-python scripts/ai-visibility-checker.py --brand acme --mode api --openai-model gpt-4o-2024-08-06
+python scripts/ai-visibility-checker.py --brand acme --mode api --queries "best crm for agencies" --openai-model gpt-4o-2024-08-06
 # WARNING (openai): gpt-4o-2024-08-06 is deprecated and retires 2027-01-14; openai's deprecations page names gpt-6-luna as its replacement. Keeping gpt-4o-2024-08-06 because it was asked for by name.
 ```
 
