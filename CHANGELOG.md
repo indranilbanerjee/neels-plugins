@@ -5,6 +5,21 @@ All notable changes to the neels-plugins marketplace will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.65.0] - 2026-12-02
+
+Output-quality evals for all three plugins, and the fixes their first runs found.
+
+- Digital Marketing Pro 3.47.0:
+  - An output-quality eval sends four client requests (an SEO audit, a content brief, an AI-visibility report and a campaign plan) for a fictional brand and scores what the plugin writes. The 3.46.0 baseline passed 65 of 66 checks.
+  - The goldfish review passes figures a plan works out from the brief (80 false flags on a real ₹6,00,000 plan, now none) and still catches invented ones; a figure repeated from the document must match it exactly.
+  - Content briefs measure the title tag and meta description (`tech-seo-auditor.py --title/--description`) and name what a visual needs, not a model.
+  - SEO runs save in `~/.claude-marketing/brands/{brand}/seo/`, because Claude Code protects `~/.claude/`; runs saved earlier are still read.
+- SocialForge 1.33.0: a post missing a required disclaimer is blocked; every skill saves in `~/socialforge-workspace/`, and `status_manager.py --action adopt-legacy` copies what the old folder holds; `adapt_copy.py --save` writes copy files in one layout; an output eval scores a month of posts (the 1.32.0 baseline passed 241 of 241 checks).
+- ContentForge 4.8.0: `text-metrics.py --compare-to` runs the humanizer's keyword and structure check in code; the humanizer's instructions push less hard, kept after a before/after eval showed no loss; `run-audit.py` checks the humanizer's review sheet and pattern-hits file.
+- CutForge 1.1.4 unchanged.
+- Hermes bundle rebuilt from the pinned commits.
+- Suite total 3,570 (DMP 1300 + CF 1096 + SF 921 + CutForge 187 + marketplace 66).
+
 ## [3.64.0] - 2026-12-02
 
 Fewer keys needed.
