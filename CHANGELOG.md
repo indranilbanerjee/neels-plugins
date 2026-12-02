@@ -5,6 +5,22 @@ All notable changes to the neels-plugins marketplace will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.64.0] - 2026-12-02
+
+Fewer keys needed.
+
+- Digital Marketing Pro 3.46.0:
+  - The AI-visibility check needs no Anthropic or OpenAI key. With `--route auto` each engine goes through the first route with keys set: DataForSEO, SearchApi, OpenRouter, Perplexity, then the vendors' own APIs. Keys travel only in headers; a URL that would carry one is refused, so SerpApi is offered as an MCP connector only.
+  - Each row records its route, model, and whether the answer came from a live web search. `--max-calls` (default 30) counts the plan before anything is sent; the report links pricing pages instead of quoting prices.
+  - `--mode score --answers FILE` scores answers an AI-visibility connector gathered with the same code as live runs.
+  - Connector catalog 37 to 44: Profound, Peec AI, Otterly.AI, Scrunch AI, SearchApi, SerpApi, DataForSEO hosted.
+  - `model_router.py` gains an OpenRouter adapter; `model_hints.json` gains dated `route_models` families for routes whose model lists carry no dates.
+- SocialForge 1.32.0: `index_assets.py --vision session` and `--import-analysis` let Claude read the brand photos in the session with no Google key; each asset records the model that read it. Its router copy matches DMP 3.46.0. Claude Code's `userConfig` key store was considered and not adopted: its values reach hooks and connector servers, not the commands a skill runs.
+- ContentForge 4.7.3 and CutForge 1.1.4 unchanged.
+- README: how to keep a plugin on only in the folders that need it (`claude plugin disable ... --scope user`, then `claude plugin enable ... --scope local` per folder). The same note is in each plugin's README.
+- Hermes bundle rebuilt from the pinned commits.
+- Suite total 3,361 (DMP 1191 + CF 1066 + SF 851 + CutForge 187 + marketplace 66).
+
 ## [3.63.0] - 2026-12-02
 
 The open items from the capability review, finished.

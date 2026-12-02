@@ -2,7 +2,7 @@
   "name": "neels-plugins",
   "metadata": {
     "description": "Four open-source plugins: Digital Marketing Pro, ContentForge, SocialForge and CutForge. Strategy, long-form content, social and video. Runs on Claude Code, Codex, Cursor, Antigravity. MIT-licensed.",
-    "version": "3.63.0"
+    "version": "3.64.0"
   },
   "owner": {
     "name": "Indranil Banerjee",
@@ -14,11 +14,11 @@
       "source": {
         "source": "github",
         "repo": "indranilbanerjee/digital-marketing-pro",
-        "ref": "v3.45.0",
-        "sha": "13f09c503c9082e84a2728115193f748eb90849a"
+        "ref": "v3.46.0",
+        "sha": "2176ce62393fd5f2cf5f9a8701d5e85fe1fdba07"
       },
       "description": "Open-source AI marketing plugin for agencies — 164 skills, 24 agents, 12-Part Strategy Flow, Cowork-persistent, EU AI Act ready. Runs on Claude Code, Codex, Cursor, Antigravity, Hermes Agent, OpenClaw, Grok.",
-      "version": "3.45.0",
+      "version": "3.46.0",
       "license": "MIT",
       "keywords": [
         "digital-marketing",
@@ -53,11 +53,11 @@
       "source": {
         "source": "github",
         "repo": "indranilbanerjee/socialforge",
-        "ref": "v1.31.3",
-        "sha": "a4d5a82fe1fa56f969be2bb48630b572f87131f9"
+        "ref": "v1.32.0",
+        "sha": "61754caf23267e3b3cc0242d13be7625ea371a20"
       },
       "description": "A monthly content calendar in, finished on-brand social creative out — and when no calendar exists, /ideate-month plans the month from brand pillars, live signals, and last month's MEASURED wins (/ingest-performance ranks analytics exports with sample floors — flat months say so honestly). AI images and video via provider chains where nothing fails silently, 9-platform copy with mechanism-aware CTAs, human approval gates, C2PA signed for EU AI Act Article 50. 21 skills, live model+price lookup.",
-      "version": "1.31.3",
+      "version": "1.32.0",
       "license": "MIT",
       "keywords": [
         "social-media",
