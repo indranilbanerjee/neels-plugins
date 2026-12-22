@@ -15,9 +15,9 @@ The latest marketplace release is the supported one; please update before report
 
 | Marketplace | Supported |
 |-------------|-----------|
-| 3.65.x | ✅ |
-| 3.64.x | ⚠️ Security fixes only when trivially backportable |
-| < 3.64 | ❌ Please upgrade |
+| 3.66.x | ✅ |
+| 3.65.x | ⚠️ Security fixes only when trivially backportable |
+| < 3.65 | ❌ Please upgrade |
 
 The plugin versions each release lists are in `.claude-plugin/marketplace.json` and the CHANGELOG.
 

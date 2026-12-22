@@ -2,7 +2,7 @@
   "name": "neels-plugins",
   "metadata": {
     "description": "Four open-source plugins: Digital Marketing Pro, ContentForge, SocialForge and CutForge. Strategy, long-form content, social and video. Runs on Claude Code, Codex, Cursor, Antigravity. MIT-licensed.",
-    "version": "3.65.0"
+    "version": "3.66.0"
   },
   "owner": {
     "name": "Indranil Banerjee",
@@ -14,11 +14,11 @@
       "source": {
         "source": "github",
         "repo": "indranilbanerjee/digital-marketing-pro",
-        "ref": "v3.47.0",
-        "sha": "433fbbfe0a36cb89c41374a3ea2263d07680556e"
+        "ref": "v3.48.0",
+        "sha": "86ac82f2ccaf3a55e4b33de64aa40824150b6d14"
       },
       "description": "Open-source AI marketing plugin for agencies — 164 skills, 24 agents, 12-Part Strategy Flow, Cowork-persistent, EU AI Act ready. Runs on Claude Code, Codex, Cursor, Antigravity, Hermes Agent, OpenClaw, Grok.",
-      "version": "3.47.0",
+      "version": "3.48.0",
       "license": "AGPL-3.0-only",
       "keywords": [
         "digital-marketing",
@@ -34,11 +34,11 @@
       "source": {
         "source": "github",
         "repo": "indranilbanerjee/contentforge",
-        "ref": "v4.8.0",
-        "sha": "e607ed91ec7bc299ab7f09f0f412706f4436d1fc"
+        "ref": "v4.9.0",
+        "sha": "0cf86ecf9f8846b22f9dcbbcbc6f00beff446f76"
       },
       "description": "Open-source content lifecycle plugin — 22 skills, 13 agents, 10 quality gates, 43-pattern AI humanizer, run auditor, real .docx output with C2PA signing (EU AI Act Article 50), and a measure-audit-plan loop that compounds per brand. Installs on Claude Code, Cowork, Codex, Cursor, Copilot CLI, Antigravity, Hermes, OpenClaw, Grok + 35+ Agent Skills platforms.",
-      "version": "4.8.0",
+      "version": "4.9.0",
       "license": "AGPL-3.0-only",
       "keywords": [
         "content-marketing",
@@ -53,11 +53,11 @@
       "source": {
         "source": "github",
         "repo": "indranilbanerjee/socialforge",
-        "ref": "v1.33.0",
-        "sha": "6ec3748b64812417f35127f715936ac770cefc6c"
+        "ref": "v1.34.0",
+        "sha": "7e2e66da4f2447d45054b600e7627833eb59233d"
       },
       "description": "A monthly content calendar in, finished on-brand social creative out — and when no calendar exists, /ideate-month plans the month from brand pillars, live signals, and last month's MEASURED wins (/ingest-performance ranks analytics exports with sample floors — flat months say so honestly). AI images and video via provider chains where nothing fails silently, 9-platform copy with mechanism-aware CTAs, human approval gates, C2PA signed for EU AI Act Article 50. 21 skills, live model+price lookup.",
-      "version": "1.33.0",
+      "version": "1.34.0",
       "license": "AGPL-3.0-only",
       "keywords": [
         "social-media",
@@ -72,11 +72,11 @@
       "source": {
         "source": "github",
         "repo": "indranilbanerjee/cutforge",
-        "ref": "v1.1.4",
-        "sha": "2776442fd048ff65dd5edddc2a620209cdca6ee3"
+        "ref": "v1.1.5",
+        "sha": "e9d398d70b5d70e8fac039a6e35bc08c2c5eb570"
       },
       "description": "Open-source video creation and editing plugin: your photos, clips and voice notes become story-led films, brand films, explainers and ads. 13 skills, 4 reviewer agents, a tested Remotion engine. Runs on Claude Code, Codex, Cursor, Antigravity.",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "license": "MIT",
       "keywords": [
         "video-editing",

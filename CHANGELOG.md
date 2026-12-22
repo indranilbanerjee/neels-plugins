@@ -5,6 +5,17 @@ All notable changes to the neels-plugins marketplace will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.66.0] - 2026-12-22
+
+Three plugins move to AGPL-3.0, and the dated facts in all four are re-read at their sources.
+
+- License: Digital Marketing Pro, ContentForge and SocialForge move from MIT to AGPL-3.0 (`AGPL-3.0-only`), and so does the combined Hermes bundle. Versions released before today stay available under MIT. CutForge and this marketplace repo stay MIT.
+- Digital Marketing Pro 3.48.0: the model list and OpenAI's deprecations record, the dates of Google's December 2026 core and spam updates, the EU AI Act Article 50(2) deadline that passed on 2 December, and Google and TikTok ad products.
+- ContentForge 4.9.0, SocialForge 1.34.0 and CutForge 1.1.5: the same model list; SocialForge also re-reads Google's deprecations record.
+- A test in each of the three AGPL plugins keeps the LICENSE file, the manifests and the pages on one license.
+- Hermes bundle rebuilt from the pinned commits.
+- Suite total 3,579 (DMP 1303 + CF 1099 + SF 924 + CutForge 187 + marketplace 66).
+
 ## [3.65.0] - 2026-12-02
 
 Output-quality evals for all three plugins, and the fixes their first runs found.
