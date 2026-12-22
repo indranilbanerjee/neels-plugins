@@ -25,7 +25,7 @@
       },
       "category": "marketing",
       "homepage": "https://github.com/indranilbanerjee/digital-marketing-pro",
-      "license": "MIT"
+      "license": "AGPL-3.0-only"
     },
     {
       "name": "contentforge",
@@ -42,7 +42,7 @@
       },
       "category": "marketing",
       "homepage": "https://github.com/indranilbanerjee/contentforge",
-      "license": "MIT"
+      "license": "AGPL-3.0-only"
     },
     {
       "name": "socialforge",
@@ -59,7 +59,7 @@
       },
       "category": "marketing",
       "homepage": "https://github.com/indranilbanerjee/socialforge",
-      "license": "MIT"
+      "license": "AGPL-3.0-only"
     },
     {
       "name": "cutforge",

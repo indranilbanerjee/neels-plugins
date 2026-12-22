@@ -228,7 +228,7 @@ def plugin_yaml(version: str, groups: dict, optional_env: list[dict]) -> str:
     lines += ["  " + part for part in _wrap(desc, 96)]
     lines += [
         "author: Indranil Banerjee",
-        "license: MIT",
+        "license: AGPL-3.0-only",
         f"homepage: {GITHUB}neels-plugins",
         "",
         "provides_tools: []",

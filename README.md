@@ -44,7 +44,7 @@ A custom plugin marketplace by [Indranil Banerjee](https://indranil.in) · [Link
 
 ### What it costs
 
-- **The four plugins are free** (MIT-licensed).
+- **The four plugins are free**: Digital Marketing Pro, ContentForge and SocialForge under the AGPL-3.0, CutForge under MIT.
 - **Model usage (tokens).** On a subscription (Claude Pro, Max, Team or Enterprise in Claude Code or Cowork; a ChatGPT plan in Codex; a Cursor or Copilot plan; the same goes for other hosts' plans) the tokens count against your plan's usage limits instead of being billed per token; check your plan for any optional extra-usage billing. Only pay-as-you-go API-key users pay per token. Context (the skill listing, a skill's instructions; in Hermes, the 207 skill names of the combined listing) uses context window and usage allowance for everyone, and money only for API users.
 - **Services you connect with your own keys** (image and video generation, voice and speech-to-text, SEO and data APIs, ad, email and CRM platforms, Google Drive, Airtable) are billed by those providers, whatever plan you are on. SocialForge quotes each paid generation before it runs; CutForge logs every paid call and stops at your cap.
 - **CutForge renders on your own machine** (Remotion, ffmpeg and Python), so there are no cloud render fees. Remotion itself is free for individuals and companies of up to 3 people; larger companies need a Remotion Company License for commercial work.
@@ -334,7 +334,7 @@ There is currently no in-product update notification for third-party marketplace
 
 ## Sponsor this project
 
-This plugin is MIT-licensed, free to use commercially, and collects no telemetry. What
+These plugins are free and open source, commercial use included, and collect no telemetry. What
 sponsorship pays for is the unglamorous half of keeping it accurate: platform-API updates
 when a vendor ships a breaking version, model-registry refreshes when a model is retired,
 compliance passes when regulatory guidance moves, and issue triage.
@@ -348,4 +348,4 @@ Sponsors from $25/mo are listed in [SPONSORS.md](SPONSORS.md).
 
 ## License
 
-MIT © Indranil Banerjee. See [LICENSE](LICENSE).
+This marketplace repo: MIT © Indranil Banerjee, see [LICENSE](LICENSE). Each plugin has its own license: Digital Marketing Pro, ContentForge and SocialForge are AGPL-3.0 (so is the combined Hermes bundle in `hermes/`), CutForge is MIT.
