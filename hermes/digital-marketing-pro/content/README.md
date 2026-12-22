@@ -8,16 +8,16 @@ Run `/contentforge:create-content` against each topic. The 10-phase pipeline pro
 
 Open-source enterprise content production system — **22 skills · 13 specialist agents · 10 quality gates · 43-pattern AI-detection humanizer · a run auditor that re-derives every gate before a run may call itself finished · 30 Python scripts (stdlib; the few optional packages are pinned and never auto-installed)**. Built for marketing teams producing high volumes of long-form content that needs brand voice consistency, citation integrity, and an internal-link strategy that turns content into a funnel. Installs on **Claude Code** (CLI + IDE), **Anthropic Cowork**, **OpenAI Codex**, **Cursor 2.5+**, **GitHub Copilot CLI**, **Google Antigravity 2.0**, **Hermes Agent**, **OpenClaw**, and **Grok** (xAI Build CLI) + 35+ Agent Skills platforms — with hero skills uploadable to **claude.ai (web)** as `.skill` release assets. Created by [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow).
 
-[![Version](https://img.shields.io/badge/version-4.8.0-blue.svg)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-4.9.0-blue.svg)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-green.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/indranilbanerjee/contentforge?style=flat&logo=github&color=yellow)](https://github.com/indranilbanerjee/contentforge/stargazers)
-[![Tests](https://img.shields.io/badge/tests-1096%2F1096%20passing-brightgreen.svg)](tests/)
-[![Platforms](https://img.shields.io/badge/platforms-9%20native%20%2B%2035%20Agent%20Skills-success.svg)](#supported-surfaces-v480)
+[![Tests](https://img.shields.io/badge/tests-1099%2F1099%20passing-brightgreen.svg)](tests/)
+[![Platforms](https://img.shields.io/badge/platforms-9%20native%20%2B%2035%20Agent%20Skills-success.svg)](#supported-surfaces-v490)
 [![EU AI Act](https://img.shields.io/badge/EU%20AI%20Act-Article%2050%20ready-darkred.svg)](docs/c2pa-production-cert.md)
 
 [![Built by Indranil "Neel" Banerjee — Neelverse Marketing Suite — Sponsor this project](docs/assets/author-banner.svg)](https://github.com/sponsors/indranilbanerjee)
 
-> 🆕 **Just shipped — v4.8.0 (December 2, 2026): the humanizer's instructions push less hard, and its keyword and structure check runs in code.** [Release notes](#release-notes) · [Changelog](CHANGELOG.md)
+> 🆕 **Just shipped — v4.9.0 (December 22, 2026): the license is now AGPL-3.0, and the model list is re-read at the vendors' pages.** [Release notes](#release-notes) · [Changelog](CHANGELOG.md)
 
 ```bash
 # Install in Claude Code 2.1.292 or newer (one command, run in your terminal):
@@ -68,7 +68,7 @@ Install, then ask in plain words. Each of these kinds of request reached the rig
 
 ### What it costs
 
-- **The plugin is free** (MIT-licensed).
+- **The plugin is free** (AGPL-3.0).
 - **Model usage (tokens).** On a subscription (Claude Pro, Max, Team or Enterprise in Claude Code or Cowork; a ChatGPT plan in Codex; a Cursor or Copilot plan; the same goes for other hosts' plans) the tokens count against your plan's usage limits instead of being billed per token; check your plan for any optional extra-usage billing. Only pay-as-you-go API-key users pay per token. Context (the skill listing, the pipeline's prompts) uses context window and usage allowance for everyone, and money only for API users.
 - **Services you connect with your own keys** (Google Drive and Sheets, Airtable, an image tool) are billed by those providers, whatever plan you are on. ContentForge charges for none of it.
 
@@ -218,7 +218,7 @@ Most AI writing tools produce one draft, in one tone, with no quality gates, and
 
 ---
 
-## Supported surfaces (v4.8.0)
+## Supported surfaces (v4.9.0)
 
 | Platform | Install command | Manifest path | Status |
 |---|---|---|---|
@@ -705,7 +705,7 @@ A single prompt produces a draft in seconds, with nothing checking its claims ag
 Yes. Three tracking backends: Google Sheets + Drive, Airtable, or local filesystem. Local works zero-config. Switch any time with `/contentforge:cf-switch-backend`.
 
 **Q: How much does it cost to run?**
-The plugin is free (MIT-licensed). The cost is model usage, and it depends on how you run it: on a subscription it counts against your plan's usage limits, and only pay-as-you-go API-key users are billed per token. A longer piece, or more quality-gate loops, uses more. Services you connect with your own keys (Google Drive and Sheets, Airtable) are billed by those providers. See [What it costs](#what-it-costs).
+The plugin is free (AGPL-3.0). The cost is model usage, and it depends on how you run it: on a subscription it counts against your plan's usage limits, and only pay-as-you-go API-key users are billed per token. A longer piece, or more quality-gate loops, uses more. Services you connect with your own keys (Google Drive and Sheets, Airtable) are billed by those providers. See [What it costs](#what-it-costs).
 
 **Q: What content types are supported?**
 8 built-in: articles (1,500–2,000 words), blog posts (800–1,500), whitepapers (2,500–5,000), FAQs (600–1,200), research papers (4,000–8,000), video scripts (duration-driven, 15s–10min), case studies (case_study, 1,200–2,000, with a client-data provenance rule), and newsletters (500–1,200, subject-line package + one-CTA rule). Use `/contentforge:cf-template` to add custom types.
@@ -846,6 +846,8 @@ ContentForge is part of a three-plugin suite by [Indranil Banerjee](https://indr
 
 ## Release notes
 
+**v4.9.0 (2026-12-22)**: **The license is now AGPL-3.0, and the model list is re-read at the vendors' pages.** The license moves from MIT to AGPL-3.0: commercial use is still allowed, and anyone who shares a changed version, or lets other people use one over a network, must offer them its source under the same license. Versions up to 4.8.0 stay available under MIT, and `config/humanization-patterns.json` stays under CC BY-SA 4.0. The model list is re-read at the vendors' pages on 2026-12-22: GPT-5 and o3 are retired, four Google models that Google now reroutes name their successors, and the new Claude, GPT and Gemini models are listed.
+
 **v4.8.0 (2026-12-02)**: **The humanizer's instructions push less hard, its keyword and structure check runs in code, and a before/after eval showed no loss.** `text-metrics.py --compare-to` reports what the humanized draft lost against the Phase 6 draft (the primary keyword's count within ±2, each keyword placement, question headers, numbered lists and tables), and the humanizer and Gate 6.5 read its `preservation.ok` instead of recounting by hand. Shouting that newer models do not need ("CRITICAL" headings, "MUST BE PRESERVED", "HARD RULE") is gone; no rule changed. A new eval (`evals/humanizer/`) runs the humanizer several times on the old and the new instructions and applies a rule fixed before any run: the new instructions stay only if they are no worse on every measure, and they were no worse on any. `run-audit.py` now also fails an unfinished run whose Phase 6.5 saved no review sheet or pattern-hits file.
 
 **v4.7.3 (2026-12-02)**: **The two longest skills keep their load-when-needed material in reference files.** `contentforge` (564 lines) and `cf-publish` (529) were over the 500-line body that Anthropic's skill authoring guidance sets. The example Completion Card, the brand profile setup steps, the HTML export fallback and the example publish output now sit word for word in each skill's `references/` folder, with a pointer where they were. What every run must follow stays inline: the lines the orchestrator must append to every Completion Card, the canonical brand profile location and the publish error rules. The two skills are now 494 and 443 lines.
@@ -858,19 +860,17 @@ ContentForge is part of a three-plugin suite by [Indranil Banerjee](https://indr
 
 **v4.6.1 (2026-10-29)** — **TikTok's caption limit rests on TikTok's own posting references.** TikTok's Content Posting API reference caps a video caption at 2,200 UTF-16 runes, with hashtags and mentions counted in it; the 4,000 that other pages give is a photo post's description. The limit stays 2,200, and the note no longer waits for a check in the app. The reference doesn't load from India, so the entry stays `reported`: the figures are quoted from the search index and both references are listed. Of the hero bundles, only `cf-social-adapt.skill` changes.
 
-**v4.6.0 (2026-10-28)** — **A code audit closes the paths that left a run, the keys that would follow a redirect, the brands that shared a folder and the loops that never stopped, and the guidance now agrees with the vendors' own pages.** Two independent runs of every script found what 887 tests had not. `checkpoint-manager.py save --extension` and `fix-ledger.py apply --target` took a path, so `../../x.md` wrote or rewrote a file outside the run; both are file names inside the run now, and `run-audit.py` reports a phase artifact that points outside it. Brands whose names have no ASCII letters (`東京ブランド`, `大阪商事`) shared the folder `brand`, and `भारत Foods` and `चीन Foods` both became `foods`; the slug now carries a short hash of the name when the name is not plain ASCII, a folder records whose it is in `brand.json`, and `init` refuses a slug another brand holds. A folder made under the old slug stays reachable while it is unambiguous. `checkpoint-manager.py loop` now refuses a loop past an edge's cap or the run's cap (2 per edge and 5 per run in the shipped config) when it is recorded, not only in the final audit, and `finalize` audits the run itself instead of trusting `run-audit.json`. Also fixed: two runs started in one second shared an id; a Hindi title drew empty boxes on the feature card; the publish folder was invisible on a Windows PC whose Documents is on OneDrive; `refresh_models.py` and `harvest-brand-pages.py` exited 0 when nothing was read; three scripts failed on `--help` before they parsed arguments; the C2PA result now says whether the signature is embedded and time-stamped. `refresh_models.py` sends its provider keys so that no redirect can carry one to another host, and the platform limits are dated: a test fails 30 days before a platform's review date, and a weekly job runs it. The LinkedIn, X, Facebook and Bluesky limits were read again: Bluesky images may be 2 MB, LinkedIn photos are 5 MB, LinkedIn documents and multi-photo posts are separate products, X no longer lists WebP, and LinkedIn marks C2PA-signed media on its own. The SEO and AI-search guidance quotes Google's and OpenAI's own pages (structured data is not required, `llms.txt` is ignored by Google Search, ChatGPT is above 1.2 billion weekly users), and FAQ schema is optional markup. `SECURITY.md` names the supported minor, and a test fails the day it does not. The `cf-social-adapt.skill` bundle changes (it carries the corrected platform specs); the other four are unchanged, and the release workflow attaches all five.
-
 Older releases are in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE). One exception: `config/humanization-patterns.json` is adapted from Wikipedia's *Signs of AI writing* and is distributed under CC BY-SA 4.0 — see [NOTICE.md](NOTICE.md).
+AGPL-3.0 — see [LICENSE](LICENSE). You can use it commercially. If you share a changed version, or let other people use one over a network, you must offer them its source under the same license. Versions up to 4.8.0 were released under MIT and stay available under it. One exception: `config/humanization-patterns.json` is adapted from Wikipedia's *Signs of AI writing* and is distributed under CC BY-SA 4.0 — see [NOTICE.md](NOTICE.md).
 
 ## Sponsor this project
 
-This plugin is MIT-licensed, free to use commercially, and collects no telemetry. What
+This plugin is free under the AGPL-3.0, commercial use included, and collects no telemetry. What
 sponsorship pays for is the unglamorous half of keeping it accurate: platform-API updates
 when a vendor ships a breaking version, model-registry refreshes when a model is retired,
 compliance passes when regulatory guidance moves, and issue triage.
@@ -893,6 +893,6 @@ Created by [Indranil Banerjee](https://indranil.in). Built for Claude Code and A
 
 ---
 
-<sub>Made with care by [Indranil Banerjee](https://indranil.in) · MIT-licensed · [⭐ Star the repo](https://github.com/indranilbanerjee/contentforge) if it helps you</sub>
+<sub>Made with care by [Indranil Banerjee](https://indranil.in) · AGPL-3.0 · [⭐ Star the repo](https://github.com/indranilbanerjee/contentforge) if it helps you</sub>
 
 Humanizer 43-pattern catalog adapted from [Wikipedia: Signs of AI Writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (CC BY-SA, WikiProject AI Cleanup) with structure influenced by [blader/humanizer](https://github.com/blader/humanizer) (MIT).

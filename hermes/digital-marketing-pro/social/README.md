@@ -6,16 +6,16 @@ Run `/socialforge:new-month` → `/socialforge:generate-all` → `/socialforge:r
 
 Open-source agency-grade social media production engine — **21 skills · 18 commands · 5 agents · 31 scripts · an opt-in catalog of 12 HTTP connectors (zero auto-connected) · 0 global hooks**. AI image (Vertex AI) and AI video (WaveSpeed), with models resolved live rather than hardcoded, and human-in-the-loop review galleries. Built for agencies and in-house teams running monthly content calendars. Installs on **Claude Code** (CLI + IDE), **Anthropic Cowork**, **OpenAI Codex**, **Cursor 2.5+**, **GitHub Copilot CLI**, **Google Antigravity 2.0**, **Hermes Agent**, **OpenClaw**, and **Grok** + 35+ Agent Skills platforms. Created by [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow).
 
-[![Version](https://img.shields.io/badge/version-1.33.0-blue.svg)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.34.0-blue.svg)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-green.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/indranilbanerjee/socialforge?style=flat&logo=github&color=yellow)](https://github.com/indranilbanerjee/socialforge/stargazers)
-[![Tests](https://img.shields.io/badge/tests-921%2F921%20passing-brightgreen.svg)](tests/)
-[![Platforms](https://img.shields.io/badge/platforms-9%20native%20%2B%2035%20Agent%20Skills-success.svg)](#supported-surfaces-v1330)
+[![Tests](https://img.shields.io/badge/tests-924%2F924%20passing-brightgreen.svg)](tests/)
+[![Platforms](https://img.shields.io/badge/platforms-9%20native%20%2B%2035%20Agent%20Skills-success.svg)](#supported-surfaces-v1340)
 [![EU AI Act](https://img.shields.io/badge/EU%20AI%20Act-Article%2050%20ready-darkred.svg)](references/c2pa-production-cert.md)
 
 [![Built by Indranil "Neel" Banerjee — Neelverse Marketing Suite — Sponsor this project](docs/assets/author-banner.svg)](https://github.com/sponsors/indranilbanerjee)
 
-> 🆕 **Just shipped — v1.33.0 (December 2, 2026): a post missing a required disclaimer is blocked, and every skill saves in the one workspace folder.** [Current release](#current-release-v1330) · [Changelog](CHANGELOG.md)
+> 🆕 **Just shipped — v1.34.0 (December 22, 2026): the license is now AGPL-3.0, and the model list is re-read at the vendors' pages.** [Current release](#current-release-v1340) · [Changelog](CHANGELOG.md)
 
 ```bash
 # Install in Claude Code 2.1.292 or newer (one command, run in your terminal):
@@ -61,7 +61,7 @@ Install, run the one-time setup, then ask in plain words. Each of these kinds of
 
 ### What it costs
 
-- **The plugin is free** (MIT-licensed).
+- **The plugin is free** (AGPL-3.0).
 - **Model usage (tokens).** On a subscription (Claude Pro, Max, Team or Enterprise in Claude Code or Cowork; a ChatGPT plan in Codex; a Cursor or Copilot plan; the same goes for other hosts' plans) the tokens count against your plan's usage limits instead of being billed per token; check your plan for any optional extra-usage billing. Only pay-as-you-go API-key users pay per token. Context (the skill listing, a skill's instructions, the images it reads) uses context window and usage allowance for everyone, and money only for API users.
 - **Image and video generation is billed by the provider you connect with your own key** (Vertex AI, WaveSpeed, HiggsField), whatever Claude, ChatGPT or Cursor plan you are on. That is what the price quote before "go" is for: it shows each paid item's live price, its source and its age before anything is generated.
 
@@ -92,7 +92,7 @@ The amber steps are yours: nothing is spent before the quote is approved, and no
    /plugin install socialforge@neels-plugins
    ```
 
-   In Cowork, use the Plugins panel instead (Add marketplace, paste `indranilbanerjee/neels-plugins`, Install SocialForge); `/plugin` commands work only in Claude Code. Other hosts are under [Supported surfaces](#supported-surfaces-v1330).
+   In Cowork, use the Plugins panel instead (Add marketplace, paste `indranilbanerjee/neels-plugins`, Install SocialForge); `/plugin` commands work only in Claude Code. Other hosts are under [Supported surfaces](#supported-surfaces-v1340).
 
    **Keep it on only in the folders that need it.** Claude Code loads an installed plugin in every session. To have SocialForge only where you do that work, switch it off for your user, then on for each folder that needs it:
 
@@ -139,7 +139,7 @@ Product photos, headshots, screenshots — these are the brand’s real visual i
 | STYLE_REFERENCED | No specific asset needed | AI generates using brand’s style reference photos as visual DNA |
 | PURE_CREATIVE | Generic/abstract content | AI generates from text prompt + brand colors/mood |
 
-## Supported surfaces (v1.33.0)
+## Supported surfaces (v1.34.0)
 
 | Platform | Install command | Manifest path | Status |
 |---|---|---|---|
@@ -165,7 +165,7 @@ Product photos, headshots, screenshots — these are the brand’s real visual i
 - **1 workflow (Claude Code)**: `/socialforge:month-copy-preview` adapts every post's copy and runs compliance for a parsed month in parallel, into one review sheet, with no generation credits spent (`workflows/month-copy-preview.js`). Workflows run on every paid plan in the Claude Code CLI, Desktop app and IDE extensions, and Claude Code asks you before each run. **On the Pro plan, first turn on the Dynamic workflows row in `/config`.** On other hosts, run `adapt-copy` per post.
 - **31 scripts** — Deterministic execution (compositing, rendering, resizing, video post-processing, compliance checking, C2PA signing)
 - **An opt-in catalog of 12 HTTP connectors** (zero auto-connected; enable from `.mcp.json.connectors-reference`) — Notion, Canva, Slack, Gmail, Google Calendar, Figma, fal.ai, Replicate, Asana, Cloudinary, Postiz (scheduler hand-off after finalize, only on your approval of the exact posts and times), and WhatsApp Business Tools (Meta beta, for development and testing)
-- **0 global hooks** — As of v1.5.0. Prior hook config preserved at `hooks/hooks-reference.example.json`. Credential status now via `/socialforge:status` on demand. See the [release notes](#current-release-v1330) for the rationale.
+- **0 global hooks** — As of v1.5.0. Prior hook config preserved at `hooks/hooks-reference.example.json`. Credential status now via `/socialforge:status` on demand. See the [release notes](#current-release-v1340) for the rationale.
 - **Model curator (v1.8.2+)** — `scripts/model_registry.json` + `resolve_model.py` + `refresh_models.py`. Single source of truth for image / vision / video model ids; deprecated ids passed via `--model` / `--video-model` auto-fall-forward to their replacement; `refresh_models.py` polls live provider catalogs and reports drift. Asset indexing is the exception: it takes its vision model from `scripts/model_router.py`, which reads the models your own Google key can use and keeps a deprecated model it was asked for with a warning instead of swapping it. See [`docs/MODEL-CURATOR.md`](docs/MODEL-CURATOR.md).
 
 ## Updating to Latest Version
@@ -282,7 +282,9 @@ SocialForge sends nothing to its author and has no telemetry, no hooks and no au
 
 Brand configs and asset indexes persist across sessions in the workspace folder, `~/socialforge-workspace/` on Claude Code. Asset images stay in Google Drive, Cloudinary, or local folders. See the [User Guide](docs/USER-GUIDE.md#13-where-your-data-lives) for details.
 
-## Current Release (v1.33.0)
+## Current Release (v1.34.0)
+
+**v1.34.0:** The license moves from MIT to AGPL-3.0: commercial use is still allowed, and anyone who shares a changed version, or lets other people use one over a network, must offer them its source under the same license. Versions up to 1.33.0 stay available under MIT. The model list is re-read at the vendors' pages on 2026-12-22: GPT-5 and o3 are retired, four Google models that Google now reroutes name their successors, and the new Claude, GPT and Gemini models are listed. Google's deprecations record covers all 98 models on Google's page. The model that indexes brand photos does not change.
 
 **v1.33.0:** A post missing a disclaimer the brand requires is now blocked by `compliance_check.py` (exit 1), not passed with a warning, unless the brand's rule sets a warning-level `severity`. Triggers match whole words, so "ad" no longer fires inside "advice"; a disclaimer in the first comment counts (`--first-comment`); and a link in it matches with or without `https://` or `www.`. Every skill, command and agent now saves in `~/socialforge-workspace/`, the folder the scripts already used, because Claude Code protects its own plugin folder and does not pass its path to the commands a session runs; `status_manager.py --action adopt-legacy` copies anything left in the old folder without overwriting or deleting. `adapt_copy.py --save` writes each copy file in the one layout later steps read. A new output eval (`evals/output/`) scores what SocialForge writes for a fictional brand: the 1.32.0 baseline passed 241 of 241 checks, with 17 of 17 posts publishable.
 
@@ -365,7 +367,7 @@ claude plugin install socialforge@neels-plugins
 
 ## Sponsor this project
 
-This plugin is MIT-licensed, free to use commercially, and collects no telemetry. What
+This plugin is free under the AGPL-3.0, commercial use included, and collects no telemetry. What
 sponsorship pays for is the unglamorous half of keeping it accurate: platform-API updates
 when a vendor ships a breaking version, model-registry refreshes when a model is retired,
 compliance passes when regulatory guidance moves, and issue triage.
@@ -379,8 +381,8 @@ Sponsors from $25/mo are listed in [SPONSORS.md](SPONSORS.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Free to use commercially.
+AGPL-3.0 — see [LICENSE](LICENSE). You can use it commercially. If you share a changed version, or let other people use one over a network, you must offer them its source under the same license. Versions up to 1.33.0 were released under MIT and stay available under it.
 
 ---
 
-<sub>Made with care by [Indranil Banerjee](https://indranil.in) · MIT-licensed · [⭐ Star the repo](https://github.com/indranilbanerjee/socialforge) if it helps you</sub>
+<sub>Made with care by [Indranil Banerjee](https://indranil.in) · AGPL-3.0 · [⭐ Star the repo](https://github.com/indranilbanerjee/socialforge) if it helps you</sub>

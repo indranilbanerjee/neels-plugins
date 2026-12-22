@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.9.0] - 2026-12-22
+
+Upgrading: nothing migrates. The license changes from MIT to AGPL-3.0; versions up to 4.8.0 stay available under MIT.
+
+### The license is now AGPL-3.0
+
+- The plugin moves from MIT to the GNU Affero General Public License, version 3 (`AGPL-3.0-only` in the manifests). Commercial use is still allowed. Anyone who shares a changed version, or lets other people use one over a network, must offer them its source under the same license. Versions up to 4.8.0 stay available under MIT. `config/humanization-patterns.json` stays under CC BY-SA 4.0.
+
+### Model list re-read on 2026-12-22
+
+- `scripts/model_registry.json` follows the vendors' pages as read on 2026-12-22. GPT-5 and o3 are retired (shut down 2026-12-11); Google sends requests for Gemini 4 Argon, Gemini Omni Flash 1.1, Gemini 2.5 Pro and Gemini 2.5 Flash to newer models. Added: Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Sol and Astra, GPT-6.3 Astra, Gemini 4 Carbon, Gemini Omni Flash 1.2 and Nano Banana 3. Claude Opus 4.1 and Imagen 4 are dropped, over 120 days after they retired.
+- `latest-text-openai`, `latest-balanced-openai`, `latest-text-google`, `latest-multimodal-google` and `latest-video-gemini-api` move to current models. Models less than 14 days old, and Nano Banana 3, are listed but no alias points at them yet.
+
 ## [4.8.0] - 2026-12-02
 
 Upgrading: nothing migrates. `run-audit.py` now fails an unfinished run whose Phase 6.5 saved no review sheet or pattern-hits file; a finalized run without them reads N/A (see [UPGRADE-GUIDE.md](UPGRADE-GUIDE.md)).
@@ -4102,6 +4115,10 @@ This patch release resolves the core installation and management issues reported
 ---
 
 ## [Unreleased]
+
+### The license is now AGPL-3.0
+
+- The plugin moves from MIT to the GNU Affero General Public License, version 3 (`AGPL-3.0-only` in the manifests). Commercial use is still allowed. Anyone who shares a changed version, or lets other people use one over a network, must offer them its source under the same license. Versions up to 4.8.0 stay available under MIT. `config/humanization-patterns.json` stays under CC BY-SA 4.0.
 
 ### Planned for v4.0
 - [ ] API mode (REST API for external integrations)
